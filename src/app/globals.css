@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fefcf8;
+  --foreground: #1e3932;
+  --starbucks-green: #00704a;
+  --starbucks-orange: #d2691e;
+  --cream: #fefcf8;
+  --bright-green: #00a86b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-starbucks-green: var(--starbucks-green);
+  --color-starbucks-orange: var(--starbucks-orange);
+  --color-cream: var(--cream);
+  --color-bright-green: var(--bright-green);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.starbucks-text {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.drink-card {
+  transition: transform 0.3s ease;
+}
+
+.drink-card:hover {
+  transform: translateY(-5px);
+}
+
+.floating-cup {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
